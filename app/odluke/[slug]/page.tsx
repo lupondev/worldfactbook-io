@@ -5,6 +5,7 @@ import { DecisionTabs } from "@/app/odluke/[slug]/DecisionTabs";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { decisionStaticParams } from "@/lib/static-build";
+import { summaryLines } from "@/lib/summary";
 
 export const dynamic = "force-static";
 export const revalidate = false;
@@ -14,7 +15,7 @@ type DecisionDetail = {
   id?: string;
   slug?: string;
   titleBs?: string;
-  summaryBs?: string[];
+  summaryBs?: string[] | string;
   decisionType?: string;
   impactScore?: number;
   publishedAt?: string;
@@ -51,10 +52,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   } catch {}
   return {
     title: `${decision?.titleBs || "Odluka"} | novi.ba`,
-    description: decision?.summaryBs?.[0] || "OHR odluka",
+    description: summaryLines(decision?.summaryBs)[0] || "OHR odluka",
     openGraph: {
       title: `${decision?.titleBs || "Odluka"} | novi.ba`,
-      description: decision?.summaryBs?.[0] || "OHR odluka",
+      description: summaryLines(decision?.summaryBs)[0] || "OHR odluka",
       images: [{ url: "https://noviba-v0-design.vercel.app/og-default.jpg" }],
     },
   };
@@ -73,7 +74,7 @@ export default async function OdlukaDetailPage({ params }: { params: { slug: str
     "@type": "LegalCase",
     name: decision.titleBs || "OHR odluka",
     dateCreated: decision.publishedAt || undefined,
-    description: decision.summaryBs?.[0] || "",
+    description: summaryLines(decision.summaryBs)[0] || "",
     publisher: {
       "@type": "Organization",
       name: "Office of the High Representative",
@@ -107,7 +108,7 @@ export default async function OdlukaDetailPage({ params }: { params: { slug: str
         <section className="mt-8 rounded-lg border border-bg4 bg-bg2/70 p-5">
           <h2 className="font-display text-2xl text-cream">Sažetak za 30 sekundi</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-cream/90">
-            {(decision.summaryBs || []).slice(0, 5).map((line, i) => (
+            {summaryLines(decision.summaryBs).slice(0, 5).map((line, i) => (
               <li key={`${params.slug}-summary-${i}`}>{line}</li>
             ))}
           </ul>

@@ -16,7 +16,7 @@ export default async function OdlukePage() {
     id?: string;
     slug?: string;
     titleBs?: string;
-    summaryBs?: string[];
+    summaryBs?: string[] | string;
     whyShouldICare?: { gradjanin?: string };
     decisionType?: string;
     impactScore?: number;
