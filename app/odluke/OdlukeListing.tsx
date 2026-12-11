@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { summaryLines } from "@/lib/summary";
 import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 
@@ -8,7 +9,7 @@ export type PublicDecision = {
   id?: string;
   slug?: string;
   titleBs?: string;
-  summaryBs?: string[];
+  summaryBs?: string[] | string;
   whyShouldICare?: { gradjanin?: string };
   decisionType?: string;
   impactScore?: number;
@@ -75,7 +76,7 @@ export function OdlukeListing({ items }: { items: PublicDecision[] }) {
             {hero.decisionType || "Decision"}
           </p>
           <h2 className="mt-3 font-display text-3xl text-cream">{hero.titleBs || "OHR odluka"}</h2>
-          <p className="mt-2 text-sm text-muted">{(hero.summaryBs?.[0] || "").slice(0, 200)}</p>
+          <p className="mt-2 text-sm text-muted">{(summaryLines(hero.summaryBs)[0] || "").slice(0, 200)}</p>
           <p className="mt-3 text-sm text-cream/90">
             <span className="font-semibold">Šta to znači za građanina:</span> {(hero.whyShouldICare?.gradjanin || "").slice(0, 120)}
           </p>
@@ -96,7 +97,7 @@ export function OdlukeListing({ items }: { items: PublicDecision[] }) {
               {d.decisionType || "Decision"}
             </p>
             <h3 className="mt-2 font-display text-2xl text-cream">{d.titleBs || "OHR odluka"}</h3>
-            <p className="mt-2 text-sm text-muted">{(d.summaryBs?.[0] || "").slice(0, 200)}</p>
+            <p className="mt-2 text-sm text-muted">{(summaryLines(d.summaryBs)[0] || "").slice(0, 200)}</p>
             <p className="mt-3 text-sm text-cream/90">
               <span className="font-semibold">Šta to znači za građanina:</span> {(d.whyShouldICare?.gradjanin || "").slice(0, 120)}
             </p>
